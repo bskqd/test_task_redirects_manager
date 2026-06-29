@@ -1,0 +1,27 @@
+services:
+  tests-db:
+    image: postgres:16-alpine
+    container_name: redirect-manager-tests-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    env_file:
+      - .env.tests
+
+  tests:
+    container_name: redirect-manager-tests
+    build:
+      dockerfile: Dockerfile-tests
+      context: .
+    restart: "no"
+    depends_on:
+      tests-db:
+        condition: service_healthy
+    env_file:
+      - .env.tests
