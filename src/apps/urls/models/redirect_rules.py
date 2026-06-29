@@ -38,7 +38,7 @@ class RedirectRule(DateCreatedMixin):
     class Meta:
         verbose_name = "Redirect rule"
         verbose_name_plural = "Redirect rules"
-        ordering = ("-id",)
+        ordering = ("-created_at",)
 
     def __str__(self):
         return f"{self.redirect_identifier} - {self.redirect_url}"
