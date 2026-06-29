@@ -17,6 +17,5 @@ The app is served at `http://localhost:8000/` and the admin at `http://localhost
 ## Tests
 
 ```bash
-cp .env.example .env.tests   # set DATABASE_URL host to tests-db
 docker compose --env-file .env.tests -f docker-compose-tests.yml up --build --abort-on-container-exit --exit-code-from tests
 ```
